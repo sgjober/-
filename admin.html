@@ -96,6 +96,24 @@
 
     async function verifyToken() {
       try {
+        const repoResponse = await fetch(
+          `https://api.github.com/repos/${repoOwner}/${repoName}`,
+          {
+            headers: {
+              Authorization: `Bearer ${token}`,
+              Accept: "application/vnd.github+json"
+            },
+            cache: "no-store"
+          }
+        );
+        if (!repoResponse.ok) {
+          throw new Error("Token 无效，或未授权访问仓库 sgjober/-");
+        }
+        const repo = await repoResponse.json();
+        if (!repo.permissions?.push) {
+          throw new Error("当前账户没有写入仓库 sgjober/- 的权限：请确认 PAT 所属 GitHub 账户是仓库所有者或协作者，并已勾选 repo/Contents write");
+        }
+
         const response = await fetch(
           `https://api.github.com/repos/${repoOwner}/${repoName}/contents/${qrPath}?ref=${branch}`,
           {
