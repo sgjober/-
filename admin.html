@@ -34,9 +34,9 @@
   <main id="login" class="login">
     <form id="loginForm">
       <h1>二维码管理后台</h1>
-      <label for="password">管理员密码</label>
-      <input id="password" type="password" autocomplete="current-password" required>
-      <button type="submit">登录</button>
+      <label for="token">GitHub Personal Access Token</label>
+      <input id="token" type="password" autocomplete="off" required>
+      <button type="submit">验证并进入后台</button>
       <p id="loginStatus" class="status"></p>
     </form>
   </main>
@@ -61,8 +61,11 @@
   </main>
 
   <script>
-    const storageKey = "handmade-consultation-qrcode";
-    const passwordInput = document.querySelector("#password");
+    const repoOwner = "sgjober";
+    const repoName = "-";
+    const branch = "main";
+    const qrPath = "consultation-code-v2.webp";
+    const tokenInput = document.querySelector("#token");
     const loginForm = document.querySelector("#loginForm");
     const loginStatus = document.querySelector("#loginStatus");
     const login = document.querySelector("#login");
@@ -71,71 +74,47 @@
     const preview = document.querySelector("#preview");
     const saveButton = document.querySelector("#save");
     const status = document.querySelector("#status");
-    let selectedDataUrl = "";
-    let password = sessionStorage.getItem("admin-password") || "";
-
-    async function checkAuth() {
-      if (!password) return false;
-      try {
-        const response = await fetch("/api/auth", {
-          headers: { Authorization: `Bearer ${password}` }
-        });
-        return response.ok;
-      } catch {
-        return false;
-      }
-    }
-
-    async function supportsServerMode() {
-      try {
-        const response = await fetch("/api/auth", { method: "GET" });
-        return response.status === 401;
-      } catch {
-        return false;
-      }
-    }
+    let selectedBlob = null;
+    let token = sessionStorage.getItem("github-admin-token") || "";
 
     async function showAdmin() {
       login.hidden = true;
       admin.hidden = false;
-      try {
-        const response = await fetch("/api/qrcode", { cache: "no-store" });
-        if (response.ok) {
-          const data = await response.json();
-          preview.src = data.source;
-          return;
-        }
-      } catch {}
-      preview.src = localStorage.getItem(storageKey) || "consultation-code-v2.webp";
+      preview.src = qrPath;
     }
 
     async function init() {
-      if (await supportsServerMode()) {
-        if (await checkAuth()) showAdmin();
-      } else {
-        loginStatus.textContent = "此页面正在静态模式运行，无法跨访客保存二维码。请使用 Cloudflare Pages 部署后的后台。";
-        loginStatus.className = "status error";
-        loginForm.querySelector("button").disabled = true;
-      }
+      if (token) await verifyToken();
     }
 
     loginForm.addEventListener("submit", async (event) => {
       event.preventDefault();
-      password = passwordInput.value;
-      loginStatus.textContent = "正在登录...";
-      const serverMode = await supportsServerMode();
-      if (!serverMode) {
-        loginStatus.textContent = "GitHub Pages 静态模式没有后台权限，请使用部署后的 Node.js 服务。";
-        loginStatus.className = "status error";
-      } else if (await checkAuth()) {
-        sessionStorage.setItem("admin-password", password);
+      token = tokenInput.value.trim();
+      loginStatus.textContent = "正在验证...";
+      await verifyToken();
+    });
+
+    async function verifyToken() {
+      try {
+        const response = await fetch(
+          `https://api.github.com/repos/${repoOwner}/${repoName}/contents/${qrPath}?ref=${branch}`,
+          {
+            headers: {
+              Authorization: `Bearer ${token}`,
+              Accept: "application/vnd.github+json"
+            },
+            cache: "no-store"
+          }
+        );
+        if (!response.ok) throw new Error("Token 无效，或没有该仓库的 Contents 写入权限");
+        sessionStorage.setItem("github-admin-token", token);
         loginStatus.textContent = "";
         showAdmin();
-      } else {
-        loginStatus.textContent = "密码错误，或当前站点未运行 Node 后台。";
+      } catch (error) {
+        loginStatus.textContent = error.message;
         loginStatus.className = "status error";
       }
-    });
+    }
 
     fileInput.addEventListener("change", () => {
       const file = fileInput.files[0];
@@ -146,16 +125,43 @@
         return;
       }
 
-      const reader = new FileReader();
-      reader.onload = () => {
-        selectedDataUrl = reader.result;
-        preview.src = selectedDataUrl;
-        saveButton.disabled = false;
-        status.textContent = "";
-        status.className = "status";
+      const objectUrl = URL.createObjectURL(file);
+      preview.src = objectUrl;
+      const image = new Image();
+      image.onload = () => {
+        const canvas = document.createElement("canvas");
+        canvas.width = image.naturalWidth;
+        canvas.height = image.naturalHeight;
+        canvas.getContext("2d").drawImage(image, 0, 0);
+        canvas.toBlob((blob) => {
+          if (!blob) {
+            status.textContent = "无法转换图片格式。";
+            status.className = "status error";
+            return;
+          }
+          selectedBlob = blob;
+          saveButton.disabled = false;
+          status.textContent = "";
+          status.className = "status";
+        }, "image/webp", 0.92);
+        URL.revokeObjectURL(objectUrl);
       };
-      reader.readAsDataURL(file);
+      image.onerror = () => {
+        URL.revokeObjectURL(objectUrl);
+        status.textContent = "无法读取图片。";
+        status.className = "status error";
+      };
+      image.src = objectUrl;
     });
+
+    function bytesToBase64(bytes) {
+      let binary = "";
+      const chunkSize = 0x8000;
+      for (let i = 0; i < bytes.length; i += chunkSize) {
+        binary += String.fromCharCode(...bytes.subarray(i, i + chunkSize));
+      }
+      return btoa(binary);
+    }
 
     saveButton.addEventListener("click", async () => {
       saveButton.disabled = true;
@@ -163,20 +169,36 @@
       status.className = "status";
 
       try {
-        const response = await fetch("/api/qrcode", {
-          method: "POST",
+        if (!selectedBlob) throw new Error("请先选择图片");
+        const fileUrl = `https://api.github.com/repos/${repoOwner}/${repoName}/contents/${qrPath}`;
+        const existingResponse = await fetch(`${fileUrl}?ref=${branch}`, {
           headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${password}`
-          },
-          body: JSON.stringify({ image: selectedDataUrl })
+            Authorization: `Bearer ${token}`,
+            Accept: "application/vnd.github+json"
+          }
         });
-        const data = await response.json();
-        if (!response.ok) throw new Error(data.error || "保存失败");
+        if (!existingResponse.ok) throw new Error("无法读取仓库中的二维码文件");
+        const existing = await existingResponse.json();
+        const bytes = new Uint8Array(await selectedBlob.arrayBuffer());
+        const response = await fetch(fileUrl, {
+          method: "PUT",
+          headers: {
+            Authorization: `Bearer ${token}`,
+            Accept: "application/vnd.github+json",
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            message: "Update consultation QR code",
+            content: bytesToBase64(bytes),
+            sha: existing.sha,
+            branch
+          })
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.message || "保存失败");
 
-        preview.src = data.source;
-        localStorage.setItem(storageKey, selectedDataUrl);
-        status.textContent = "已保存，公开首页会立即显示新二维码。";
+        preview.src = `${qrPath}?v=${result.content.sha}`;
+        status.textContent = "已提交到 GitHub，GitHub Pages 部署完成后所有访客会看到新二维码。";
       } catch (error) {
         status.textContent = `保存失败：${error.message}`;
         status.className = "status error";
@@ -185,9 +207,9 @@
     });
 
     document.querySelector("#logout").addEventListener("click", () => {
-      sessionStorage.removeItem("admin-password");
-      password = "";
-      passwordInput.value = "";
+      sessionStorage.removeItem("github-admin-token");
+      token = "";
+      tokenInput.value = "";
       admin.hidden = true;
       login.hidden = false;
     });

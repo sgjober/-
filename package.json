@@ -5,8 +5,6 @@
     "node": ">=20"
   },
   "scripts": {
-    "start": "node server.js",
-    "pages:dev": "wrangler pages dev . --kv QR_KV",
-    "pages:deploy": "wrangler pages deploy . --project-name=handmade-consultation"
+    "start": "node server.js"
   }
 }

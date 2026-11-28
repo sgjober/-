@@ -530,11 +530,11 @@
           <p class="scan-caption">识别下方二维码，看看适合自己的手工内容</p>
           <div class="code-frame">
             <picture>
-              <source srcset="https://jinxiaotgweb.online/chfs/shared/nei.jpg" type="image/webp">
-              <img class="code" src="https://jinxiaotgweb.online/chfs/shared/nei.jpg" width="329" height="328" alt="微信小程序咨询码" fetchpriority="high">
+              <source srcset="consultation-code-v2.webp" type="image/webp">
+              <img class="code" src="consultation-code-v2.webp" width="329" height="328" alt="微信小程序咨询码" fetchpriority="high">
             </picture>
           </div>
-          <a class="save" href="https://jinxiaotgweb.online/chfs/shared/nei.jpg" download="手工活咨询码.png">保存二维码到手机</a>
+          <a class="save" href="consultation-code-v2.webp" download="手工活咨询码.webp">保存二维码到手机</a>
           <p class="scan-hint mobile-hint">保存后打开微信「扫一扫」→ 从相册选择二维码</p>
           <p class="scan-hint desktop-hint">用手机微信「扫一扫」，对准屏幕上的二维码</p>
         </section>
@@ -571,32 +571,19 @@
   </main>
   <script>
     (() => {
-      const storageKey = "handmade-consultation-qrcode";
-      const picture = document.querySelector(".code-frame picture");
       const image = document.querySelector(".code");
       const saveLink = document.querySelector(".save");
-
-      const applyQrCode = (source) => {
-        image.src = source;
-        saveLink.href = source;
-      };
-
-      fetch("/api/qrcode", { cache: "no-store" })
-        .then((response) => {
-          if (!response.ok) throw new Error("No server QR code");
-          return response.json();
-        })
+      const source = "consultation-code-v2.webp";
+      fetch("https://api.github.com/repos/sgjober/-/contents/consultation-code-v2.webp?ref=main", {
+        cache: "no-store"
+      })
+        .then((response) => response.ok ? response.json() : null)
         .then((data) => {
-          if (data?.source) applyQrCode(data.source);
+          const version = data?.sha ? `?v=${data.sha}` : "";
+          image.src = `${source}${version}`;
+          saveLink.href = `${source}${version}`;
         })
-        .catch(() => {
-          const stored = localStorage.getItem(storageKey);
-          if (stored) applyQrCode(stored);
-        });
-
-      window.addEventListener("storage", (event) => {
-        if (event.key === storageKey && event.newValue) applyQrCode(event.newValue);
-      });
+        .catch(() => {});
     })();
   </script>
 </body>
