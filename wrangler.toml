@@ -1,0 +1,7 @@
+name = "handmade-consultation"
+compatibility_date = "2026-11-28"
+pages_build_output_dir = "."
+
+[[kv_namespaces]]
+binding = "QR_KV"
+id = "PLACEHOLDER_KV_NAMESPACE_ID"

@@ -113,7 +113,7 @@
       if (await supportsServerMode()) {
         if (await checkAuth()) showAdmin();
       } else {
-        loginStatus.textContent = "此页面正在 GitHub Pages 静态模式运行，无法跨访客保存二维码。请部署 Node.js 后台后使用。";
+        loginStatus.textContent = "此页面正在静态模式运行，无法跨访客保存二维码。请使用 Cloudflare Pages 部署后的后台。";
         loginStatus.className = "status error";
         loginForm.querySelector("button").disabled = true;
       }
@@ -178,8 +178,9 @@
         localStorage.setItem(storageKey, selectedDataUrl);
         status.textContent = "已保存，公开首页会立即显示新二维码。";
       } catch (error) {
-        localStorage.setItem(storageKey, selectedDataUrl);
-        status.textContent = "已保存到当前浏览器（静态站点模式）。";
+        status.textContent = `保存失败：${error.message}`;
+        status.className = "status error";
+        saveButton.disabled = false;
       }
     });
 

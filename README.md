@@ -30,3 +30,15 @@ ADMIN_PASSWORD='设置一个新密码' npm start
 4. 访问 `https://你的站点地址/admin.html` 登录并上传二维码。
 
 部署完成后，二维码会保存在 Node.js 服务的 `uploads` 目录中，首页会对所有访客读取同一张图片。
+
+## 部署到 Cloudflare Pages
+
+项目已包含 Pages Functions 和 KV 配置：
+
+1. 在 Cloudflare 控制台创建一个 Pages 项目，并连接 GitHub 仓库。
+2. 在项目设置中创建 KV 命名空间，例如 `handmade_qr_codes`。
+3. 为生产环境绑定变量：
+   - KV 绑定名：`QR_KV`
+   - 环境变量：`ADMIN_PASSWORD`
+4. 部署后访问 `https://你的Pages域名/admin.html`。
+5. 输入 `ADMIN_PASSWORD` 登录，并上传二维码。
