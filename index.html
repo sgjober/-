@@ -569,5 +569,35 @@
       </div>
     </div>
   </main>
+  <script>
+    (() => {
+      const storageKey = "handmade-consultation-qrcode";
+      const picture = document.querySelector(".code-frame picture");
+      const image = document.querySelector(".code");
+      const saveLink = document.querySelector(".save");
+
+      const applyQrCode = (source) => {
+        image.src = source;
+        saveLink.href = source;
+      };
+
+      fetch("/api/qrcode", { cache: "no-store" })
+        .then((response) => {
+          if (!response.ok) throw new Error("No server QR code");
+          return response.json();
+        })
+        .then((data) => {
+          if (data?.source) applyQrCode(data.source);
+        })
+        .catch(() => {
+          const stored = localStorage.getItem(storageKey);
+          if (stored) applyQrCode(stored);
+        });
+
+      window.addEventListener("storage", (event) => {
+        if (event.key === storageKey && event.newValue) applyQrCode(event.newValue);
+      });
+    })();
+  </script>
 </body>
 </html>

@@ -1,0 +1,7 @@
+{
+  "name": "handmade-consultation-site",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  }
+}
