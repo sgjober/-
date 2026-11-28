@@ -343,6 +343,20 @@
       text-align: center;
     }
 
+    .visitor-counter {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .visitor-counter img {
+      display: block;
+    }
+
     @media (min-width: 720px) {
       .desktop-hint {
         display: block;
@@ -547,6 +561,12 @@
       </section>
 
       <p class="notice">具体工作内容及合作方式，请扫码咨询了解。</p>
+      <div class="visitor-counter">
+        <span>页面累计访问</span>
+        <a href="https://visitorbadge.io/status?path=https%3A%2F%2Fsgjober.github.io%2F-%2F" target="_blank" rel="noopener noreferrer" aria-label="查看近期网站访问统计（由 VisitorBadge 提供）">
+          <img src="https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fsgjober.github.io%2F-%2F&amp;label=%E7%B4%AF%E8%AE%A1%E8%AE%BF%E9%97%AE&amp;labelColor=%23496052&amp;countColor=%23bd563d&amp;style=flat" alt="由 VisitorBadge 提供的累计访问计数">
+        </a>
+      </div>
     </div>
   </main>
 </body>
