@@ -66,6 +66,10 @@ function findQrPath() {
 const server = http.createServer(async (request, response) => {
   const url = new URL(request.url, `http://${request.headers.host || "localhost"}`);
 
+  if (request.method === "GET" && url.pathname === "/health") {
+    return sendJson(response, 200, { status: "ok" });
+  }
+
   if (request.method === "GET" && url.pathname === "/api/qrcode") {
     const qrPath = findQrPath();
     if (qrPath) {

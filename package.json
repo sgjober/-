@@ -1,6 +1,9 @@
 {
   "name": "handmade-consultation-site",
   "private": true,
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "start": "node server.js"
   }

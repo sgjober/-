@@ -110,7 +110,13 @@
     }
 
     async function init() {
-      if (await checkAuth()) showAdmin();
+      if (await supportsServerMode()) {
+        if (await checkAuth()) showAdmin();
+      } else {
+        loginStatus.textContent = "此页面正在 GitHub Pages 静态模式运行，无法跨访客保存二维码。请部署 Node.js 后台后使用。";
+        loginStatus.className = "status error";
+        loginForm.querySelector("button").disabled = true;
+      }
     }
 
     loginForm.addEventListener("submit", async (event) => {
@@ -119,9 +125,8 @@
       loginStatus.textContent = "正在登录...";
       const serverMode = await supportsServerMode();
       if (!serverMode) {
-        sessionStorage.setItem("admin-password", password);
-        loginStatus.textContent = "";
-        showAdmin();
+        loginStatus.textContent = "GitHub Pages 静态模式没有后台权限，请使用部署后的 Node.js 服务。";
+        loginStatus.className = "status error";
       } else if (await checkAuth()) {
         sessionStorage.setItem("admin-password", password);
         loginStatus.textContent = "";
