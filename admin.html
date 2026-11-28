@@ -34,7 +34,7 @@
   <main id="login" class="login">
     <form id="loginForm">
       <h1>二维码管理后台</h1>
-      <label for="token">GitHub Personal Access Token</label>
+      <label for="token">GitHub Classic Personal Access Token（需勾选 repo）</label>
       <input id="token" type="password" autocomplete="off" required>
       <button type="submit">验证并进入后台</button>
       <p id="loginStatus" class="status"></p>
@@ -195,7 +195,12 @@
           })
         });
         const result = await response.json();
-        if (!response.ok) throw new Error(result.message || "保存失败");
+        if (!response.ok) {
+          if (response.status === 403 || response.status === 404) {
+            throw new Error("Token 没有写入权限：请重新创建 Classic PAT，并勾选 repo 权限；也可确认已选择仓库 sgjober/-");
+          }
+          throw new Error(result.message || "保存失败");
+        }
 
         preview.src = `${qrPath}?v=${result.content.sha}`;
         status.textContent = "已提交到 GitHub，GitHub Pages 部署完成后所有访客会看到新二维码。";
