@@ -1,18 +1,15 @@
-# 免费更新二维码（GitHub Pages）
+# 手工活咨询
 
-无需 Cloudflare 或其他第三方账号：
+网站由 GitHub Pages 发布：
 
-1. 在 GitHub 创建 Fine-grained Personal Access Token。
-2. 给该 Token 授予此仓库的 Contents：Read and write 权限。
-3. 打开 `https://sgjober.github.io/-/admin.html`。
-4. 输入 Token，选择新二维码并保存。
-5. 后台会把图片提交到 `consultation-code-v2.webp`，GitHub Pages 部署后所有访客即可看到。
+- 首页：https://sgjober.github.io/-/
+- 二维码管理后台：https://sgjober.github.io/-/admin.html
 
-Token 只保存在当前浏览器的 session storage，不会写入仓库或公开页面。
+## 更新二维码
 
-若提示“Resource not accessible by personal access token”，请不要使用只读的 Fine-grained Token：
+1. 在 GitHub 为 `sgjober/-` 创建 Fine-grained Personal Access Token。
+2. 只授予此仓库的 Contents：Read and write 权限。
+3. 打开二维码管理后台，输入 Token 并验证。
+4. 选择新二维码并保存。后台会将图片提交到 `consultation-code-v2.webp`；GitHub Pages 部署完成后，访客会看到更新后的二维码。
 
-1. 打开 https://github.com/settings/tokens
-2. 创建 Classic Personal Access Token。
-3. 勾选 `repo` 权限。
-4. 重新生成后，将新 Token 粘贴到后台。
+Token 仅保存在当前浏览器的 session storage，不会写入仓库。完成操作后可在后台退出登录。

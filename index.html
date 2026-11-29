@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f3eb">
-  <meta name="description" content="看看手工作品，扫码了解手工活详情与合作方式。">
-  <title>手工活咨询 | 手作</title>
+  <meta name="theme-color" content="#f8f4ed">
+  <meta name="description" content="看看手作作品与制作过程，微信扫码了解手工活的具体内容与合作方式。">
+  <title>看看手作作品，扫码了解手工活 | 手作咨询</title>
   <style>
     :root {
       color-scheme: light;
@@ -26,7 +26,7 @@
       min-width: 320px;
       margin: 0;
       color: var(--ink);
-      background: #f7f3eb;
+      background: #f8f4ed;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
       -webkit-font-smoothing: antialiased;
     }
@@ -35,9 +35,12 @@
       min-height: 100vh;
       padding: 22px 24px 64px;
       background:
-        radial-gradient(ellipse at 9% 0%, rgba(226, 202, 164, .3), transparent 34%),
-        radial-gradient(ellipse at 96% 20%, rgba(199, 211, 191, .34), transparent 30%),
-        #f7f3eb;
+        radial-gradient(ellipse at 6% 3%, rgba(242, 197, 178, .52), transparent 29%),
+        radial-gradient(ellipse at 96% 13%, rgba(199, 215, 187, .56), transparent 32%),
+        radial-gradient(ellipse at 84% 73%, rgba(224, 194, 163, .34), transparent 31%),
+        radial-gradient(ellipse at 12% 58%, rgba(219, 211, 227, .27), transparent 30%),
+        radial-gradient(circle, rgba(94, 74, 52, .035) .7px, transparent .9px) 0 0 / 18px 18px,
+        linear-gradient(135deg, #fbf8f1 0%, #f4eee4 50%, #f8f3ec 100%);
     }
 
     .content {
@@ -288,8 +291,8 @@
       display: grid;
       grid-template-columns: minmax(220px, .7fr) minmax(0, 1.3fr);
       gap: clamp(26px, 5vw, 62px);
-      align-items: center;
-      margin-top: 62px;
+      align-items: start;
+      margin-top: 56px;
       padding: 0 clamp(4px, 2vw, 24px);
     }
 
@@ -305,7 +308,7 @@
       line-height: 1.28;
     }
 
-    .showcase-copy > p:last-child {
+    .showcase-copy > p:not(.eyebrow) {
       max-width: 360px;
       margin: 14px 0 0;
       color: var(--muted);
@@ -314,25 +317,78 @@
     }
 
     .gallery-frame {
-      overflow: hidden;
-      padding: 8px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      padding: 10px;
       border: 1px solid rgba(255, 255, 255, .9);
       border-radius: 23px;
       background: var(--paper);
       box-shadow: 0 18px 48px rgba(67, 57, 39, .1);
     }
 
-    .gallery-frame picture {
-      display: block;
+    .gallery-tile {
+      position: relative;
+      display: flex;
+      min-width: 0;
+      aspect-ratio: 3 / 2;
+      align-items: end;
       overflow: hidden;
-      border-radius: 16px;
-      background: #eee7dc;
+      padding: 12px;
+      border-radius: 15px;
+      background-color: #eee7dc;
+      background-image: url("showcase.webp");
+      background-repeat: no-repeat;
+      background-size: 200% 400%;
+      box-shadow: inset 0 0 0 1px rgba(45, 39, 31, .06);
+      transition: transform .18s ease, box-shadow .18s ease;
     }
 
-    .gallery-frame img {
-      display: block;
-      width: 100%;
-      height: auto;
+    .gallery-tile:hover {
+      transform: translateY(-2px);
+      box-shadow: inset 0 0 0 1px rgba(45, 39, 31, .06), 0 8px 18px rgba(67, 57, 39, .12);
+    }
+
+    .gallery-tile::after {
+      position: absolute;
+      inset: 30% 0 0;
+      background: linear-gradient(transparent, rgba(28, 27, 24, .68));
+      content: "";
+    }
+
+    .gallery-tile span {
+      position: relative;
+      z-index: 1;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.4;
+      text-shadow: 0 1px 5px rgba(0, 0, 0, .28);
+    }
+
+    .gallery-tile:nth-child(1) { background-position: 0 0; }
+    .gallery-tile:nth-child(2) { background-position: 100% 0; }
+    .gallery-tile:nth-child(3) { background-position: 0 33.3333%; }
+    .gallery-tile:nth-child(4) { background-position: 100% 33.3333%; }
+    .gallery-tile:nth-child(5) { background-position: 0 66.6667%; }
+    .gallery-tile:nth-child(6) { background-position: 100% 100%; }
+
+    .showcase-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 20px;
+      color: var(--accent-dark);
+      font-size: 14px;
+      font-weight: 850;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+    }
+
+    .showcase-cta:focus-visible {
+      border-radius: 3px;
+      outline: 3px solid var(--green);
+      outline-offset: 4px;
     }
 
     .notice {
@@ -460,7 +516,7 @@
       .showcase {
         grid-template-columns: minmax(0, 1fr);
         gap: 17px;
-        margin-top: 42px;
+        margin-top: 38px;
         padding: 0 2px;
       }
 
@@ -476,18 +532,29 @@
         font-size: 29px;
       }
 
-      .showcase-copy > p:last-child {
+      .showcase-copy > p:not(.eyebrow) {
         margin-top: 8px;
         font-size: 14px;
       }
 
       .gallery-frame {
-        padding: 6px;
+        gap: 8px;
+        padding: 7px;
         border-radius: 19px;
       }
 
-      .gallery-frame picture {
-        border-radius: 14px;
+      .gallery-tile {
+        padding: 9px;
+        border-radius: 12px;
+      }
+
+      .gallery-tile span {
+        font-size: 11px;
+      }
+
+      .showcase-cta {
+        margin-top: 14px;
+        font-size: 13px;
       }
 
       .notice {
@@ -513,21 +580,22 @@
         <span>手作 · 手工活咨询</span>
       </header>
 
-      <section class="scan-section" aria-labelledby="page-title">
+      <section class="scan-section" id="qr-entry" aria-labelledby="page-title">
         <div class="scan-copy">
-          <p class="eyebrow">看看作品 · 了解详情</p>
-          <h1 id="page-title">喜欢手作？<br>来了解<span>手工活</span></h1>
-          <p class="lead">先看看手工作品，再扫码咨询具体工作内容与合作方式。</p>
+          <p class="eyebrow">先看手作作品 · 再了解具体内容</p>
+          <h1 id="page-title">想做手工？<br>先看作品，再<span>问清楚</span></h1>
+          <p class="lead">看看喜欢哪类手作，再扫上方二维码了解具体工作内容与合作方式。了解清楚后，再决定是否适合自己。</p>
           <ul class="reassurance" aria-label="页面内容">
-            <li>手工作品展示</li>
-            <li>微信扫码咨询</li>
+            <li>先看作品找灵感</li>
+            <li>微信扫码聊详情</li>
+            <li>了解后再做决定</li>
           </ul>
         </div>
 
         <section class="scan-card" aria-labelledby="scan-title">
-          <p class="scan-label">微信小程序 · 咨询入口</p>
-          <h2 id="scan-title">微信扫码，了解详情</h2>
-          <p class="scan-caption">识别下方二维码，看看适合自己的手工内容</p>
+          <p class="scan-label">微信扫码 · 轻松了解</p>
+          <h2 id="scan-title">对手作感兴趣？扫码聊聊</h2>
+          <p class="scan-caption">先问清具体内容与合作方式，再判断是否适合自己</p>
           <div class="code-frame">
             <picture>
               <source srcset="consultation-code-v2.webp" type="image/webp">
@@ -541,30 +609,33 @@
       </section>
 
       <section class="steps" aria-label="了解手工活的步骤">
-        <div class="step"><span class="step-number">01</span><span>看看手作展示</span></div>
-        <div class="step"><span class="step-number">02</span><span>保存上方二维码</span></div>
-        <div class="step"><span class="step-number">03</span><span>微信扫码咨询</span></div>
+        <div class="step"><span class="step-number">01</span><span>看看作品，找到喜欢的款式</span></div>
+        <div class="step"><span class="step-number">02</span><span>扫上方二维码，聊聊详情</span></div>
+        <div class="step"><span class="step-number">03</span><span>了解清楚后，再决定是否合适</span></div>
       </section>
 
       <section class="showcase" aria-labelledby="showcase-title">
         <div class="showcase-copy">
-          <p class="eyebrow">HANDMADE GALLERY</p>
-          <h2 id="showcase-title">一针一线，<br>做出喜欢的样子</h2>
-          <p>看看手工制作场景与作品细节。关于具体工作内容和合作方式，欢迎扫码进一步了解。</p>
+          <p class="eyebrow">HANDMADE GALLERY · 作品灵感</p>
+          <h2 id="showcase-title">从手作过程，<br>看到一件件可爱作品</h2>
+          <p>布艺玩偶、手作小物与制作场景，先看看不同作品的样子。想了解具体工作内容或合作方式，扫上方二维码聊聊。</p>
+          <a class="showcase-cta" href="#qr-entry">看中喜欢的手作？回到上方扫码了解 <span aria-hidden="true">↑</span></a>
         </div>
         <div class="gallery-frame">
-          <picture>
-            <source srcset="showcase.webp" type="image/webp">
-            <img src="showcase.jpg" width="648" height="864" alt="手工制作场景与玩偶、饰品等作品展示" loading="lazy" decoding="async">
-          </picture>
+          <div class="gallery-tile" role="img" aria-label="可爱的布艺玩偶作品"><span>可爱布艺玩偶</span></div>
+          <div class="gallery-tile" role="img" aria-label="手工制作过程展示"><span>手作制作过程</span></div>
+          <div class="gallery-tile" role="img" aria-label="色彩丰富的布艺小物"><span>布艺小物细节</span></div>
+          <div class="gallery-tile" role="img" aria-label="手工制作与整理作品的场景"><span>一针一线的制作</span></div>
+          <div class="gallery-tile" role="img" aria-label="手工制作的创意挂件"><span>创意挂件搭配</span></div>
+          <div class="gallery-tile" role="img" aria-label="多种可爱的手作成品"><span>手作成品灵感</span></div>
         </div>
       </section>
 
       <p class="notice">具体工作内容及合作方式，请扫码咨询了解。</p>
       <div class="visitor-counter">
         <span>页面累计访问</span>
-        <a href="https://visitorbadge.io/status?path=https%3A%2F%2Fsgjober.github.io%2F-%2F" target="_blank" rel="noopener noreferrer" aria-label="查看近期网站访问统计（由 VisitorBadge 提供）">
-          <img src="https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fsgjober.github.io%2F-%2F&amp;label=%E7%B4%AF%E8%AE%A1%E8%AE%BF%E9%97%AE&amp;labelColor=%23496052&amp;countColor=%23bd563d&amp;style=flat" alt="由 VisitorBadge 提供的累计访问计数">
+        <a href="https://visitorbadge.io/status?path=https%3A%2F%2Fanxin6678.github.io%2Fceshiceshi%2F" target="_blank" rel="noopener noreferrer" aria-label="查看近期网站访问统计（由 VisitorBadge 提供）">
+          <img src="https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fanxin6678.github.io%2Fceshiceshi%2F&amp;label=%E7%B4%AF%E8%AE%A1%E8%AE%BF%E9%97%AE&amp;labelColor=%23496052&amp;countColor=%23bd563d&amp;style=flat" alt="由 VisitorBadge 提供的累计访问计数">
         </a>
       </div>
     </div>
@@ -574,7 +645,7 @@
       const image = document.querySelector(".code");
       const saveLink = document.querySelector(".save");
       const source = "consultation-code-v2.webp";
-      fetch("https://api.github.com/repos/sgjober/-/contents/consultation-code-v2.webp?ref=main", {
+      fetch("https://api.github.com/repos/anxin6678/ceshiceshi/contents/consultation-code-v2.webp?ref=main", {
         cache: "no-store"
       })
         .then((response) => response.ok ? response.json() : null)

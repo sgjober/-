@@ -44,7 +44,7 @@
   <main id="admin" class="shell" hidden>
     <div class="topbar">
       <h1>二维码管理后台</h1>
-      <a class="back" href="/">返回首页</a>
+      <a class="back" href="index.html">返回首页</a>
     </div>
     <section class="card">
       <div class="preview">
@@ -111,7 +111,7 @@
         }
         const repo = await repoResponse.json();
         if (!repo.permissions?.push) {
-          throw new Error("当前账户没有写入仓库 sgjober/- 的权限：请确认 PAT 所属 GitHub 账户是仓库所有者或协作者，并已勾选 repo/Contents write");
+          throw new Error("当前账户没有写入仓库 sgjober/- 的权限：请确认 PAT 所属 GitHub 账户是仓库所有者或协作者，并已授予 Contents write 权限");
         }
 
         const response = await fetch(
@@ -215,7 +215,7 @@
         const result = await response.json();
         if (!response.ok) {
           if (response.status === 403 || response.status === 404) {
-            throw new Error("Token 没有写入权限：请重新创建 Classic PAT，并勾选 repo 权限；也可确认已选择仓库 sgjober/-");
+            throw new Error("Token 没有写入权限：请确认已为 sgjober/- 授予 Contents write 权限");
           }
           throw new Error(result.message || "保存失败");
         }
