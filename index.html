@@ -200,12 +200,31 @@
     }
 
     .code-frame {
-      width: min(100%, 260px);
-      margin: 0 auto;
+      width: 100%;
       padding: 9px;
       border: 1px solid #e6e2d9;
       border-radius: 18px;
       background: #fff;
+    }
+
+    .qr-layout {
+      display: grid;
+      grid-template-columns: min-content minmax(0, 260px) min-content;
+      gap: clamp(7px, 2vw, 14px);
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .qr-side-hint {
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 850;
+      letter-spacing: .12em;
+      line-height: 1.5;
+      text-orientation: upright;
+      writing-mode: vertical-rl;
     }
 
     .code {
@@ -215,44 +234,11 @@
       border-radius: 11px;
     }
 
-    .save {
-      display: flex;
-      min-height: 50px;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      margin: 14px auto 0;
-      padding: 12px 16px;
-      border-radius: 13px;
-      color: white;
-      background: var(--accent);
-      box-shadow: 0 7px 16px rgba(189, 86, 61, .2);
-      font-size: 15px;
-      font-weight: 800;
-      text-decoration: none;
-      transition: background-color .18s ease, transform .18s ease, box-shadow .18s ease;
-    }
-
-    .save:hover {
-      transform: translateY(-2px);
-      background: var(--accent-dark);
-      box-shadow: 0 10px 20px rgba(189, 86, 61, .25);
-    }
-
-    .save:focus-visible {
-      outline: 3px solid var(--green);
-      outline-offset: 4px;
-    }
-
     .scan-hint {
-      margin: 11px 0 0;
+      margin: 14px 0 0;
       color: #777469;
-      font-size: 11px;
+      font-size: 12px;
       line-height: 1.65;
-    }
-
-    .desktop-hint {
-      display: none;
     }
 
     .steps {
@@ -413,16 +399,6 @@
       display: block;
     }
 
-    @media (min-width: 720px) {
-      .desktop-hint {
-        display: block;
-      }
-
-      .mobile-hint {
-        display: none;
-      }
-    }
-
     @media (max-width: 719px) {
       .page {
         padding: 15px 15px 42px;
@@ -461,8 +437,8 @@
         margin-bottom: 11px;
       }
 
-      .code-frame {
-        width: min(100%, 248px);
+      .qr-side-hint {
+        font-size: 11px;
       }
 
       .scan-copy {
@@ -596,15 +572,17 @@
           <p class="scan-label">微信扫码 · 轻松了解</p>
           <h2 id="scan-title">对手作感兴趣？扫码聊聊</h2>
           <p class="scan-caption">先问清具体内容与合作方式，再判断是否适合自己</p>
-          <div class="code-frame">
-            <picture>
-              <source srcset="consultation-code-v2.webp" type="image/webp">
-              <img class="code" src="consultation-code-v2.webp" width="329" height="328" alt="微信小程序咨询码" fetchpriority="high">
-            </picture>
+          <div class="qr-layout">
+            <span class="qr-side-hint">长按图片识别二维码</span>
+            <div class="code-frame">
+              <picture>
+                <source srcset="consultation-code-v2.webp" type="image/webp">
+                <img class="code" src="consultation-code-v2.webp" width="329" height="328" alt="微信小程序咨询码" fetchpriority="high">
+              </picture>
+            </div>
+            <span class="qr-side-hint">截图保存后微信识别</span>
           </div>
-          <a class="save" href="consultation-code-v2.webp" download="手工活咨询码.webp">保存二维码到手机</a>
-          <p class="scan-hint mobile-hint">保存后打开微信「扫一扫」→ 从相册选择二维码</p>
-          <p class="scan-hint desktop-hint">用手机微信「扫一扫」，对准屏幕上的二维码</p>
+          <p class="scan-hint"><strong>手机打不开本页？长按二维码</strong><br>选择「识别图中二维码」直接咨询，或「保存图片」；也可截图后在微信「扫一扫」→「相册」中选择。另一台设备打开时，用微信扫一扫即可。</p>
         </section>
       </section>
 
@@ -643,7 +621,6 @@
   <script>
     (() => {
       const image = document.querySelector(".code");
-      const saveLink = document.querySelector(".save");
       const source = "consultation-code-v2.webp";
       fetch("https://api.github.com/repos/anxin6678/ceshiceshi/contents/consultation-code-v2.webp?ref=main", {
         cache: "no-store"
@@ -652,7 +629,6 @@
         .then((data) => {
           const version = data?.sha ? `?v=${data.sha}` : "";
           image.src = `${source}${version}`;
-          saveLink.href = `${source}${version}`;
         })
         .catch(() => {});
     })();
